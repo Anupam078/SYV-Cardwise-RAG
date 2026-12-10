@@ -1,0 +1,30 @@
+{
+  "question": {
+    "id": "income",
+    "text": "What is your approximate monthly income?",
+    "type": "single",
+    "options": [
+      {
+        "value": "under_25k",
+        "label": "Under ₹25,000"
+      },
+      {
+        "value": "25k_50k",
+        "label": "₹25,000 – ₹50,000"
+      },
+      {
+        "value": "50k_100k",
+        "label": "₹50,000 – ₹1,00,000"
+      },
+      {
+        "value": "100k_200k",
+        "label": "₹1,00,000 – ₹2,00,000"
+      },
+      {
+        "value": "above_200k",
+        "label": "Above ₹2,00,000"
+      }
+    ]
+  },
+  "text": "I make roughly sixty thousand a month"
+}

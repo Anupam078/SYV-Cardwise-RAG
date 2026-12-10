@@ -1,0 +1,20 @@
+[
+  {
+    "event": "token",
+    "data": {
+      "text": "This card suits your online shopping, earning about ₹7,875 a year on Amazon and Flipkart. "
+    }
+  },
+  {
+    "event": "token",
+    "data": {
+      "text": "Your estimated net benefit is ₹10,800 a year because the annual fee is waived at your spend level."
+    }
+  },
+  {
+    "event": "done",
+    "data": {
+      "verified": true
+    }
+  }
+]

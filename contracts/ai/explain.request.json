@@ -1,0 +1,35 @@
+{
+  "cardId": "nova-marketplace-plus",
+  "profileSummary": "Earns 50k-1L a month, spends about 25k-50k a month, shops on Amazon and Flipkart, prefers cashback, fee comfort up to ₹500.",
+  "facts": {
+    "cardName": "Nova Marketplace Plus",
+    "issuer": "Nova Bank",
+    "network": "Mastercard",
+    "joiningFee": 499,
+    "effectiveAnnualFee": 0,
+    "estimatedAnnualBenefitRs": 10800,
+    "netAnnualValueRs": 10800,
+    "breakdown": [
+      {
+        "label": "Amazon and Flipkart",
+        "amountRs": 7875
+      },
+      {
+        "label": "Groceries and bills",
+        "amountRs": 2025
+      },
+      {
+        "label": "Other spends",
+        "amountRs": 900
+      }
+    ],
+    "reasons": [
+      "Earns about ₹7,875 a year on Amazon and Flipkart purchases",
+      "Annual fee is waived at your spend level"
+    ],
+    "caveats": [
+      "Bonus rates are capped each month",
+      "Estimate based on your answers; approval is decided by the issuer"
+    ]
+  }
+}

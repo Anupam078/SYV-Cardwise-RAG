@@ -1,0 +1,8 @@
+{
+  "db": "ok",
+  "ollama": "degraded",
+  "models": {
+    "chat": false,
+    "embed": true
+  }
+}

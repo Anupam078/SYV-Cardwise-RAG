@@ -1,0 +1,663 @@
+{
+  "_note": "SAMPLE DATA. Fictional issuers, products and rates for development and demos only. Do not present as real offers. Amounts in INR. effective reward % = value in Rs earned per Rs 100 spent (points converted to Rs).",
+  "version": 1,
+  "cards": [
+    {
+      "id": "nova-everyday-free",
+      "name": "Nova Everyday Free",
+      "issuer": "Nova Bank",
+      "network": "Visa",
+      "tier": "entry",
+      "fees": {
+        "joining": 0,
+        "annual": 0,
+        "annualWaiverSpend": null
+      },
+      "eligibility": {
+        "minMonthlyIncome": 15000,
+        "minCreditScore": 700
+      },
+      "rewards": {
+        "type": "cashback",
+        "baseRatePct": 1.0,
+        "categoryRates": [
+          {
+            "category": "bills_utilities",
+            "ratePct": 2.0,
+            "monthlyCapRs": 200
+          }
+        ],
+        "platformRates": [],
+        "upiRatePct": null
+      },
+      "features": {
+        "upiEnabled": false,
+        "emiConversion": {
+          "available": true,
+          "processingFeePct": 1.0,
+          "interestAprPct": 16.0
+        },
+        "loungeVisitsPerYear": 0,
+        "fuelSurchargeWaiver": false
+      },
+      "benefits": [
+        "Lifetime free: no joining fee and no annual fee.",
+        "1% cashback on all spends and 2% on utility bill payments (capped at Rs 200 per month).",
+        "Standard EMI conversion available on purchases above Rs 5,000."
+      ],
+      "cashbackHighlights": [
+        "1% flat cashback",
+        "2% on bills up to Rs 200/month"
+      ],
+      "applyUrl": "https://example.com/apply/nova-everyday-free",
+      "isSample": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "id": "nova-marketplace-plus",
+      "name": "Nova Marketplace Plus",
+      "issuer": "Nova Bank",
+      "network": "Mastercard",
+      "tier": "mid",
+      "fees": {
+        "joining": 499,
+        "annual": 499,
+        "annualWaiverSpend": 50000
+      },
+      "eligibility": {
+        "minMonthlyIncome": 25000,
+        "minCreditScore": 720
+      },
+      "rewards": {
+        "type": "cashback",
+        "baseRatePct": 1.0,
+        "categoryRates": [],
+        "platformRates": [
+          {
+            "platform": "amazon",
+            "ratePct": 5.0,
+            "monthlyCapRs": 750
+          },
+          {
+            "platform": "flipkart",
+            "ratePct": 5.0,
+            "monthlyCapRs": 750
+          },
+          {
+            "platform": "other",
+            "ratePct": 1.5,
+            "monthlyCapRs": null
+          }
+        ],
+        "upiRatePct": null
+      },
+      "features": {
+        "upiEnabled": false,
+        "emiConversion": {
+          "available": true,
+          "processingFeePct": 1.0,
+          "interestAprPct": 16.0
+        },
+        "loungeVisitsPerYear": 0,
+        "fuelSurchargeWaiver": false
+      },
+      "benefits": [
+        "Joining fee Rs 499; annual fee Rs 499 waived on spends of Rs 50,000 in a year.",
+        "5% cashback on Amazon and Flipkart, capped at Rs 750 per month per platform.",
+        "1.5% cashback on other online shopping sites; 1% on everything else."
+      ],
+      "cashbackHighlights": [
+        "5% on Amazon and Flipkart (Rs 750/month cap each)",
+        "1.5% on other online sites"
+      ],
+      "applyUrl": "https://example.com/apply/nova-marketplace-plus",
+      "isSample": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "id": "orbit-fashion-rewards",
+      "name": "Orbit Fashion Rewards",
+      "issuer": "Orbit Bank",
+      "network": "Visa",
+      "tier": "mid",
+      "fees": {
+        "joining": 500,
+        "annual": 500,
+        "annualWaiverSpend": 75000
+      },
+      "eligibility": {
+        "minMonthlyIncome": 25000,
+        "minCreditScore": 720
+      },
+      "rewards": {
+        "type": "points",
+        "baseRatePct": 1.0,
+        "categoryRates": [
+          {
+            "category": "entertainment",
+            "ratePct": 3.0,
+            "monthlyCapRs": 300
+          }
+        ],
+        "platformRates": [
+          {
+            "platform": "myntra",
+            "ratePct": 6.0,
+            "monthlyCapRs": 600
+          },
+          {
+            "platform": "other",
+            "ratePct": 2.0,
+            "monthlyCapRs": null
+          }
+        ],
+        "upiRatePct": null
+      },
+      "features": {
+        "upiEnabled": false,
+        "emiConversion": {
+          "available": true,
+          "processingFeePct": 1.0,
+          "interestAprPct": 16.0
+        },
+        "loungeVisitsPerYear": 2,
+        "fuelSurchargeWaiver": false
+      },
+      "benefits": [
+        "Joining fee Rs 500; annual fee Rs 500 waived on Rs 75,000 yearly spend.",
+        "6% value back as reward points on Myntra (capped at Rs 600 per month).",
+        "3% on movies and entertainment (cap Rs 300 per month). 2 domestic lounge visits per year."
+      ],
+      "cashbackHighlights": [
+        "6% on Myntra (Rs 600/month cap)",
+        "3% on entertainment"
+      ],
+      "applyUrl": "https://example.com/apply/orbit-fashion-rewards",
+      "isSample": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "id": "lotus-rupay-upi",
+      "name": "Lotus RuPay UPI Card",
+      "issuer": "Lotus Finance",
+      "network": "RuPay",
+      "tier": "entry",
+      "fees": {
+        "joining": 0,
+        "annual": 0,
+        "annualWaiverSpend": null
+      },
+      "eligibility": {
+        "minMonthlyIncome": 15000,
+        "minCreditScore": 690
+      },
+      "rewards": {
+        "type": "cashback",
+        "baseRatePct": 0.75,
+        "categoryRates": [
+          {
+            "category": "groceries",
+            "ratePct": 1.5,
+            "monthlyCapRs": 300
+          }
+        ],
+        "platformRates": [],
+        "upiRatePct": 0.75
+      },
+      "features": {
+        "upiEnabled": true,
+        "emiConversion": {
+          "available": true,
+          "processingFeePct": 1.0,
+          "interestAprPct": 16.0
+        },
+        "loungeVisitsPerYear": 0,
+        "fuelSurchargeWaiver": false
+      },
+      "benefits": [
+        "Lifetime free RuPay credit card that can be linked to UPI apps.",
+        "0.75% cashback on UPI merchant payments and all other spends; 1.5% on groceries (cap Rs 300 per month).",
+        "Standard EMI conversion for purchases above Rs 5,000."
+      ],
+      "cashbackHighlights": [
+        "0.75% on UPI spends",
+        "1.5% on groceries"
+      ],
+      "applyUrl": "https://example.com/apply/lotus-rupay-upi",
+      "isSample": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "id": "zenith-fuel-saver",
+      "name": "Zenith Fuel Saver",
+      "issuer": "Zenith Bank",
+      "network": "Visa",
+      "tier": "mid",
+      "fees": {
+        "joining": 500,
+        "annual": 500,
+        "annualWaiverSpend": 100000
+      },
+      "eligibility": {
+        "minMonthlyIncome": 25000,
+        "minCreditScore": 710
+      },
+      "rewards": {
+        "type": "cashback",
+        "baseRatePct": 1.0,
+        "categoryRates": [
+          {
+            "category": "fuel",
+            "ratePct": 4.0,
+            "monthlyCapRs": 400
+          },
+          {
+            "category": "bills_utilities",
+            "ratePct": 2.0,
+            "monthlyCapRs": 200
+          }
+        ],
+        "platformRates": [],
+        "upiRatePct": null
+      },
+      "features": {
+        "upiEnabled": false,
+        "emiConversion": {
+          "available": true,
+          "processingFeePct": 1.0,
+          "interestAprPct": 16.0
+        },
+        "loungeVisitsPerYear": 0,
+        "fuelSurchargeWaiver": true
+      },
+      "benefits": [
+        "Joining fee Rs 500; annual fee Rs 500 waived on Rs 1,00,000 yearly spend.",
+        "4% cashback on fuel (capped at Rs 400 per month) plus 1% fuel surcharge waiver.",
+        "2% on utility bills (cap Rs 200 per month); 1% on all else."
+      ],
+      "cashbackHighlights": [
+        "4% on fuel (Rs 400/month cap)",
+        "2% on utilities"
+      ],
+      "applyUrl": "https://example.com/apply/zenith-fuel-saver",
+      "isSample": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "id": "orbit-dining-delight",
+      "name": "Orbit Dining Delight",
+      "issuer": "Orbit Bank",
+      "network": "Mastercard",
+      "tier": "mid",
+      "fees": {
+        "joining": 1000,
+        "annual": 1000,
+        "annualWaiverSpend": 150000
+      },
+      "eligibility": {
+        "minMonthlyIncome": 40000,
+        "minCreditScore": 730
+      },
+      "rewards": {
+        "type": "points",
+        "baseRatePct": 1.0,
+        "categoryRates": [
+          {
+            "category": "dining",
+            "ratePct": 5.0,
+            "monthlyCapRs": 600
+          },
+          {
+            "category": "entertainment",
+            "ratePct": 3.0,
+            "monthlyCapRs": 300
+          }
+        ],
+        "platformRates": [],
+        "upiRatePct": null
+      },
+      "features": {
+        "upiEnabled": false,
+        "emiConversion": {
+          "available": true,
+          "processingFeePct": 1.0,
+          "interestAprPct": 16.0
+        },
+        "loungeVisitsPerYear": 4,
+        "fuelSurchargeWaiver": false
+      },
+      "benefits": [
+        "Joining fee Rs 1,000; annual fee Rs 1,000 waived on Rs 1,50,000 yearly spend.",
+        "5% value back on dining and food delivery (cap Rs 600 per month).",
+        "3% on entertainment (cap Rs 300 per month). 4 domestic lounge visits per year."
+      ],
+      "cashbackHighlights": [
+        "5% on dining (Rs 600/month cap)",
+        "3% on entertainment"
+      ],
+      "applyUrl": "https://example.com/apply/orbit-dining-delight",
+      "isSample": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "id": "zenith-travel-elite",
+      "name": "Zenith Travel Elite",
+      "issuer": "Zenith Bank",
+      "network": "Visa",
+      "tier": "premium",
+      "fees": {
+        "joining": 2500,
+        "annual": 2500,
+        "annualWaiverSpend": 300000
+      },
+      "eligibility": {
+        "minMonthlyIncome": 75000,
+        "minCreditScore": 750
+      },
+      "rewards": {
+        "type": "travel",
+        "baseRatePct": 1.5,
+        "categoryRates": [
+          {
+            "category": "travel",
+            "ratePct": 6.0,
+            "monthlyCapRs": 1500
+          },
+          {
+            "category": "dining",
+            "ratePct": 2.0,
+            "monthlyCapRs": null
+          }
+        ],
+        "platformRates": [],
+        "upiRatePct": null
+      },
+      "features": {
+        "upiEnabled": false,
+        "emiConversion": {
+          "available": true,
+          "processingFeePct": 1.0,
+          "interestAprPct": 16.0
+        },
+        "loungeVisitsPerYear": 8,
+        "fuelSurchargeWaiver": false
+      },
+      "benefits": [
+        "Joining fee Rs 2,500; annual fee Rs 2,500 waived on Rs 3,00,000 yearly spend.",
+        "6% value back in travel points on flights and hotels booked via the bank portal (cap Rs 1,500 per month).",
+        "8 domestic airport lounge visits per year; 1.5% base reward rate."
+      ],
+      "cashbackHighlights": [
+        "6% travel points on portal bookings",
+        "1.5% on everything else"
+      ],
+      "applyUrl": "https://example.com/apply/zenith-travel-elite",
+      "isSample": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "id": "lotus-premium-cashback",
+      "name": "Lotus Flat 2% Cashback",
+      "issuer": "Lotus Finance",
+      "network": "Mastercard",
+      "tier": "mid",
+      "fees": {
+        "joining": 1500,
+        "annual": 1500,
+        "annualWaiverSpend": 200000
+      },
+      "eligibility": {
+        "minMonthlyIncome": 60000,
+        "minCreditScore": 740
+      },
+      "rewards": {
+        "type": "cashback",
+        "baseRatePct": 2.0,
+        "categoryRates": [],
+        "platformRates": [],
+        "upiRatePct": null
+      },
+      "features": {
+        "upiEnabled": false,
+        "emiConversion": {
+          "available": true,
+          "processingFeePct": 0.0,
+          "interestAprPct": 13.5
+        },
+        "loungeVisitsPerYear": 2,
+        "fuelSurchargeWaiver": false
+      },
+      "benefits": [
+        "Joining fee Rs 1,500; annual fee Rs 1,500 waived on Rs 2,00,000 yearly spend.",
+        "Flat 2% cashback on every spend with no category restrictions (excluding fuel and rent).",
+        "Low-cost EMI conversion; 2 domestic lounge visits per year."
+      ],
+      "cashbackHighlights": [
+        "Flat 2% on everything"
+      ],
+      "applyUrl": "https://example.com/apply/lotus-premium-cashback",
+      "isSample": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "id": "nova-emi-flex",
+      "name": "Nova EMI Flex",
+      "issuer": "Nova Bank",
+      "network": "Visa",
+      "tier": "mid",
+      "fees": {
+        "joining": 499,
+        "annual": 499,
+        "annualWaiverSpend": 60000
+      },
+      "eligibility": {
+        "minMonthlyIncome": 20000,
+        "minCreditScore": 700
+      },
+      "rewards": {
+        "type": "cashback",
+        "baseRatePct": 1.0,
+        "categoryRates": [
+          {
+            "category": "groceries",
+            "ratePct": 1.0,
+            "monthlyCapRs": null
+          }
+        ],
+        "platformRates": [
+          {
+            "platform": "amazon",
+            "ratePct": 2.0,
+            "monthlyCapRs": 500
+          },
+          {
+            "platform": "flipkart",
+            "ratePct": 2.0,
+            "monthlyCapRs": 500
+          }
+        ],
+        "upiRatePct": null
+      },
+      "features": {
+        "upiEnabled": false,
+        "emiConversion": {
+          "available": true,
+          "processingFeePct": 0.0,
+          "interestAprPct": 13.5
+        },
+        "loungeVisitsPerYear": 0,
+        "fuelSurchargeWaiver": false
+      },
+      "benefits": [
+        "Joining fee Rs 499; annual fee Rs 499 waived on Rs 60,000 yearly spend.",
+        "Zero processing fee EMI conversion at a reduced interest rate, for purchases above Rs 3,000.",
+        "2% cashback on Amazon and Flipkart (cap Rs 500 per month each); 1% elsewhere."
+      ],
+      "cashbackHighlights": [
+        "2% on Amazon and Flipkart",
+        "Cheap EMI conversion"
+      ],
+      "applyUrl": "https://example.com/apply/nova-emi-flex",
+      "isSample": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "id": "orbit-first-credit",
+      "name": "Orbit First Credit",
+      "issuer": "Orbit Bank",
+      "network": "Visa",
+      "tier": "entry",
+      "fees": {
+        "joining": 0,
+        "annual": 0,
+        "annualWaiverSpend": null
+      },
+      "eligibility": {
+        "minMonthlyIncome": 12000,
+        "minCreditScore": 0
+      },
+      "rewards": {
+        "type": "cashback",
+        "baseRatePct": 0.5,
+        "categoryRates": [],
+        "platformRates": [],
+        "upiRatePct": null
+      },
+      "features": {
+        "upiEnabled": false,
+        "emiConversion": {
+          "available": true,
+          "processingFeePct": 1.0,
+          "interestAprPct": 16.0
+        },
+        "loungeVisitsPerYear": 0,
+        "fuelSurchargeWaiver": false
+      },
+      "benefits": [
+        "Designed for people new to credit: no minimum credit score, lifetime free.",
+        "0.5% cashback on all spends; limit is increased after 6 months of on-time payments.",
+        "Standard EMI conversion available."
+      ],
+      "cashbackHighlights": [
+        "0.5% flat cashback"
+      ],
+      "applyUrl": "https://example.com/apply/orbit-first-credit",
+      "isSample": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "id": "lotus-grocery-bills",
+      "name": "Lotus Grocery and Bills",
+      "issuer": "Lotus Finance",
+      "network": "RuPay",
+      "tier": "mid",
+      "fees": {
+        "joining": 499,
+        "annual": 499,
+        "annualWaiverSpend": 60000
+      },
+      "eligibility": {
+        "minMonthlyIncome": 20000,
+        "minCreditScore": 700
+      },
+      "rewards": {
+        "type": "cashback",
+        "baseRatePct": 1.0,
+        "categoryRates": [
+          {
+            "category": "groceries",
+            "ratePct": 5.0,
+            "monthlyCapRs": 500
+          },
+          {
+            "category": "bills_utilities",
+            "ratePct": 3.0,
+            "monthlyCapRs": 300
+          }
+        ],
+        "platformRates": [],
+        "upiRatePct": 1.0
+      },
+      "features": {
+        "upiEnabled": true,
+        "emiConversion": {
+          "available": true,
+          "processingFeePct": 1.0,
+          "interestAprPct": 16.0
+        },
+        "loungeVisitsPerYear": 0,
+        "fuelSurchargeWaiver": false
+      },
+      "benefits": [
+        "Joining fee Rs 499; annual fee Rs 499 waived on Rs 60,000 yearly spend.",
+        "5% cashback on groceries (cap Rs 500 per month) and 3% on utility bills (cap Rs 300 per month).",
+        "RuPay network: works on UPI with 1% cashback on UPI merchant payments."
+      ],
+      "cashbackHighlights": [
+        "5% on groceries (Rs 500/month cap)",
+        "3% on bills",
+        "1% on UPI"
+      ],
+      "applyUrl": "https://example.com/apply/lotus-grocery-bills",
+      "isSample": true,
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "id": "zenith-super-premium",
+      "name": "Zenith Infinite",
+      "issuer": "Zenith Bank",
+      "network": "Visa",
+      "tier": "super_premium",
+      "fees": {
+        "joining": 5000,
+        "annual": 5000,
+        "annualWaiverSpend": 500000
+      },
+      "eligibility": {
+        "minMonthlyIncome": 150000,
+        "minCreditScore": 780
+      },
+      "rewards": {
+        "type": "travel",
+        "baseRatePct": 3.0,
+        "categoryRates": [
+          {
+            "category": "travel",
+            "ratePct": 8.0,
+            "monthlyCapRs": 3000
+          },
+          {
+            "category": "dining",
+            "ratePct": 5.0,
+            "monthlyCapRs": 1500
+          }
+        ],
+        "platformRates": [],
+        "upiRatePct": null
+      },
+      "features": {
+        "upiEnabled": false,
+        "emiConversion": {
+          "available": true,
+          "processingFeePct": 0.0,
+          "interestAprPct": 13.5
+        },
+        "loungeVisitsPerYear": 16,
+        "fuelSurchargeWaiver": false
+      },
+      "benefits": [
+        "Joining fee Rs 5,000; annual fee Rs 5,000 waived on Rs 5,00,000 yearly spend.",
+        "3% base reward on all spends, 8% on travel (cap Rs 3,000 per month), 5% on dining (cap Rs 1,500 per month).",
+        "16 domestic lounge visits per year and a concierge service."
+      ],
+      "cashbackHighlights": [
+        "3% on everything",
+        "8% on travel",
+        "5% on dining"
+      ],
+      "applyUrl": "https://example.com/apply/zenith-super-premium",
+      "isSample": true,
+      "lastVerified": "2026-12-08"
+    }
+  ]
+}
