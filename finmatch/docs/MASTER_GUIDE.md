@@ -66,7 +66,7 @@
 | **Data** | 114 synthetic products (40 cards, 30 health plans, 24 term plans, 20 loans), 6,000 synthetic users, about 22,500 simulated interactions, 58 knowledge-base articles, 44 retrieval-evaluation questions. All fictional. |
 | **Quality** | 63 automated tests (all passing). The credit-card engine matches the v1 golden personas exactly (10/10). Retrieval: **Hit@1 93%, Hit@3 100%, MRR 0.96**. The collaborative model recovers hidden ground-truth appeal (Spearman 0.54-0.81). |
 | **Runs on** | One Python process, about 120 ms startup, roughly 100 MB RAM. Works with **no LLM** (default), local **Ollama**, any **OpenAI-compatible** API (OpenAI, Groq, DeepSeek, Grok) or **Claude**, chosen by one environment variable. |
-| **Deployed** | https://finmatch-cb5t.onrender.com (Render, Docker web service, free plan). See [section 17](#17-deployment-and-operations). |
+| **Deployed** | https://finmatch-app.onrender.com (Render, Docker web service, free plan). See [section 17](#17-deployment-and-operations). |
 
 ---
 
@@ -667,7 +667,7 @@ Plus scripted checks: `scripts/evaluate_rag.py` (retrieval metrics) and a browse
 * **Start:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
 * **Env vars:** none required. Optional: `LLM_PROVIDER` + key (for example Groq: `LLM_PROVIDER=openai`, `OPENAI_BASE_URL=https://api.groq.com/openai/v1`, `OPENAI_API_KEY=…`, `LLM_MODEL=llama-3.1-8b-instant`), `ADMIN_TOKEN`, `COLLAB_WEIGHT`.
 * **Data persistence:** SQLite on the container disk is **ephemeral** on Render free (sessions/events reset on redeploy or restart). Fine for a demo; see the roadmap.
-* **Live URL:** **https://finmatch-cb5t.onrender.com** (app) · https://finmatch-cb5t.onrender.com/admin (dashboard) · https://finmatch-cb5t.onrender.com/docs (API). Service `finmatch`, region Singapore, branch `main`, root directory `finmatch`, auto-deploy on push to `main`.
+* **Live URL:** **https://finmatch-app.onrender.com** (app) · https://finmatch-app.onrender.com/admin (dashboard) · https://finmatch-app.onrender.com/docs (API). Service `finmatch-app`, region Singapore, branch `main`, root directory `finmatch`. Connected as a public Git repository, so redeploy with **Manual Deploy → Deploy latest commit** after pushing (connect GitHub or use the Blueprint for auto-deploy). The repo must stay public for Render to build it.
 
 ### 17.2 Run locally
 

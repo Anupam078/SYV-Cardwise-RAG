@@ -11,7 +11,7 @@ A Paisabazaar-style marketplace core in **Python**: a guided advisor recommends 
 **Full documentation: [docs/MASTER_GUIDE.md](docs/MASTER_GUIDE.md)** (architecture, decisions, flows, formulas, failures, meeting Q&A).
 
 ## Live demo
-**https://finmatch-cb5t.onrender.com** (Render free plan: the first visit after ~15 min idle takes 30-60 s to wake up)
+**https://finmatch-app.onrender.com** (Render free plan: the first visit after ~15 min idle takes 30-60 s to wake up)
 Pages: `/` (app) · `/admin` (dashboard, RAG inspector) · `/docs` (API).
 
 ## Quick start (PowerShell)

@@ -2,7 +2,7 @@
 
 FinMatch is a Paisabazaar-style financial marketplace core built in **Python**. A user answers 7-10 plain-language questions and gets the **top 3 credit cards, health insurance plans, term life plans or personal loans** for their profile. Each result shows rupee estimates, a transparent score breakdown, reasons and caveats, and an Apply button. An **Ask AI** assistant answers questions such as "what is a co-payment?" or "compare card A vs card B" from the product catalog and a knowledge base, and shows its sources.
 
-> **Live demo:** https://finmatch-cb5t.onrender.com · Admin dashboard: [/admin](https://finmatch-cb5t.onrender.com/admin) · API docs: [/docs](https://finmatch-cb5t.onrender.com/docs)
+> **Live demo:** https://finmatch-app.onrender.com · Admin dashboard: [/admin](https://finmatch-app.onrender.com/admin) · API docs: [/docs](https://finmatch-app.onrender.com/docs)
 > The site runs on Render's free plan, so the first visit after about 15 idle minutes takes up to a minute to wake up.
 > **All products, brands and numbers are synthetic (fictional).** This is a demo, not financial advice.
 
@@ -206,11 +206,13 @@ The suite covers questionnaire logic and parsing, **v1 golden-persona parity** f
 
 ## 9. Deployment (Render)
 
-* **Live:** https://finmatch-cb5t.onrender.com: a Docker web service on the free plan, Singapore region, deployed from the **`main`** branch with root directory `finmatch`. Every push to `main` that changes `finmatch/` redeploys it automatically.
+* **Live:** https://finmatch-app.onrender.com: a Docker web service on the free plan, Singapore region, service `finmatch-app`, deployed from the **`main`** branch with root directory `finmatch`.
+* **Redeploying:** the service is connected to the repo as a *public Git repository*, so Render does **not** redeploy automatically on push. After pushing to `main`, open the service in the Render dashboard and click **Manual Deploy → Deploy latest commit**. To get automatic deploys, connect GitHub to Render (Git Provider) and recreate the service from it, or use the [`finmatch/render.yaml`](finmatch/render.yaml) Blueprint.
+* The repo must stay **public** for this setup; if it is made private, Render can no longer build it (the running site keeps working).
 * Health check: `/api/health`. Readiness and stats: `/api/ready`.
 * **No environment variables are required.** Optional: `LLM_PROVIDER` and an API key for AI-written answers, `ADMIN_TOKEN` to lock the admin page, `COLLAB_WEIGHT`.
 * Free-plan caveats: the service sleeps when idle, and SQLite data (sessions, events) resets on restart or redeploy.
-* [`finmatch/render.yaml`](finmatch/render.yaml) holds the same settings as a Blueprint. The master guide (section 17) describes the path to AWS (ECS + RDS Postgres).
+* [`finmatch/render.yaml`](finmatch/render.yaml) holds the same settings as a Blueprint (which also enables auto-deploy). The master guide (section 17) describes the path to AWS (ECS + RDS Postgres).
 
 ---
 

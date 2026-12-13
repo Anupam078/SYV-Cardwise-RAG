@@ -2,7 +2,7 @@
 # If FinMatch lives in a subfolder of the repo, keep rootDir; if it is the repo root, delete rootDir.
 services:
   - type: web
-    name: finmatch
+    name: finmatch-app
     runtime: docker
     rootDir: finmatch
     dockerfilePath: ./Dockerfile
