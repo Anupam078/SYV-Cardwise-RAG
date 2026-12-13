@@ -667,7 +667,7 @@ Plus scripted checks: `scripts/evaluate_rag.py` (retrieval metrics) and a browse
 * **Start:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
 * **Env vars:** none required. Optional: `LLM_PROVIDER` + key (for example Groq: `LLM_PROVIDER=openai`, `OPENAI_BASE_URL=https://api.groq.com/openai/v1`, `OPENAI_API_KEY=…`, `LLM_MODEL=llama-3.1-8b-instant`), `ADMIN_TOKEN`, `COLLAB_WEIGHT`.
 * **Data persistence:** SQLite on the container disk is **ephemeral** on Render free (sessions/events reset on redeploy or restart). Fine for a demo; see the roadmap.
-* **Live URL:** **https://finmatch-cb5t.onrender.com** (app) · https://finmatch-cb5t.onrender.com/admin (dashboard) · https://finmatch-cb5t.onrender.com/docs (API). Service `finmatch`, region Singapore, branch `finmatch`, root directory `finmatch`, auto-deploy on push.
+* **Live URL:** **https://finmatch-cb5t.onrender.com** (app) · https://finmatch-cb5t.onrender.com/admin (dashboard) · https://finmatch-cb5t.onrender.com/docs (API). Service `finmatch`, region Singapore, branch `main`, root directory `finmatch`, auto-deploy on push to `main`.
 
 ### 17.2 Run locally
 
