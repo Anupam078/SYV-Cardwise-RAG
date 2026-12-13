@@ -1,0 +1,17 @@
+[project]
+name = "finmatch"
+version = "1.0.0"
+description = "Multi-product financial recommendation engine + RAG assistant (synthetic data)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008", "B905"]

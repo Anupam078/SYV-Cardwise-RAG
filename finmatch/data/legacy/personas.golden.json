@@ -1,0 +1,363 @@
+{
+  "_note": "Derived from docs/reference/engine_prototype.py. Score tolerance +/-1.0. If the TS engine disagrees, investigate before editing expectations.",
+  "scoreTolerance": 1.0,
+  "personas": [
+    {
+      "persona": "student_new",
+      "answers": {
+        "income": "under_25k",
+        "credit_score": "new_to_credit",
+        "monthly_spend": "under_10k",
+        "online_shopper": "yes",
+        "platforms": [
+          "amazon"
+        ],
+        "categories": [
+          "dining",
+          "entertainment"
+        ],
+        "fee_tolerance": "free_only",
+        "upi_on_card": "maybe",
+        "emi": "never",
+        "reward_pref": "cashback"
+      },
+      "expectedTop3": [
+        {
+          "cardId": "orbit-first-credit",
+          "score": 85.0,
+          "netAnnualValueRs": 324
+        }
+      ],
+      "feeRelaxedOnly": []
+    },
+    {
+      "persona": "online_shopper_mid",
+      "answers": {
+        "income": "50k_100k",
+        "credit_score": "750_plus",
+        "monthly_spend": "25k_50k",
+        "online_shopper": "yes",
+        "platforms": [
+          "amazon",
+          "flipkart"
+        ],
+        "categories": [
+          "groceries",
+          "bills_utilities"
+        ],
+        "fee_tolerance": "up_to_500",
+        "upi_on_card": "no",
+        "emi": "sometimes",
+        "reward_pref": "cashback"
+      },
+      "expectedTop3": [
+        {
+          "cardId": "lotus-grocery-bills",
+          "score": 76.1,
+          "netAnnualValueRs": 10575
+        },
+        {
+          "cardId": "nova-marketplace-plus",
+          "score": 74.0,
+          "netAnnualValueRs": 10800
+        },
+        {
+          "cardId": "nova-everyday-free",
+          "score": 70.0,
+          "netAnnualValueRs": 5512
+        }
+      ],
+      "feeRelaxedOnly": [
+        "orbit-dining-delight",
+        "zenith-travel-elite",
+        "lotus-premium-cashback"
+      ]
+    },
+    {
+      "persona": "fashion_fan",
+      "answers": {
+        "income": "25k_50k",
+        "credit_score": "700_749",
+        "monthly_spend": "10k_25k",
+        "online_shopper": "yes",
+        "platforms": [
+          "myntra"
+        ],
+        "categories": [
+          "entertainment",
+          "dining"
+        ],
+        "fee_tolerance": "up_to_500",
+        "upi_on_card": "no",
+        "emi": "sometimes",
+        "reward_pref": "points"
+      },
+      "expectedTop3": [
+        {
+          "cardId": "orbit-fashion-rewards",
+          "score": 70,
+          "netAnnualValueRs": 6720
+        },
+        {
+          "cardId": "nova-everyday-free",
+          "score": 48.1,
+          "netAnnualValueRs": 2100
+        },
+        {
+          "cardId": "lotus-rupay-upi",
+          "score": 44.5,
+          "netAnnualValueRs": 1575
+        }
+      ],
+      "feeRelaxedOnly": [
+        "orbit-dining-delight"
+      ]
+    },
+    {
+      "persona": "upi_lover",
+      "answers": {
+        "income": "25k_50k",
+        "credit_score": "650_699",
+        "monthly_spend": "10k_25k",
+        "online_shopper": "no",
+        "categories": [
+          "groceries",
+          "bills_utilities"
+        ],
+        "fee_tolerance": "free_only",
+        "upi_on_card": "yes",
+        "emi": "never",
+        "reward_pref": "cashback"
+      },
+      "expectedTop3": [
+        {
+          "cardId": "lotus-rupay-upi",
+          "score": 89.0,
+          "netAnnualValueRs": 2126
+        },
+        {
+          "cardId": "orbit-first-credit",
+          "score": 62.9,
+          "netAnnualValueRs": 892
+        }
+      ],
+      "feeRelaxedOnly": []
+    },
+    {
+      "persona": "commuter_fuel",
+      "answers": {
+        "income": "50k_100k",
+        "credit_score": "750_plus",
+        "monthly_spend": "25k_50k",
+        "online_shopper": "no",
+        "categories": [
+          "fuel",
+          "dining"
+        ],
+        "fee_tolerance": "up_to_500",
+        "upi_on_card": "no",
+        "emi": "never",
+        "reward_pref": "cashback"
+      },
+      "expectedTop3": [
+        {
+          "cardId": "zenith-fuel-saver",
+          "score": 75,
+          "netAnnualValueRs": 8100
+        },
+        {
+          "cardId": "nova-everyday-free",
+          "score": 73.0,
+          "netAnnualValueRs": 4500
+        },
+        {
+          "cardId": "lotus-rupay-upi",
+          "score": 66.8,
+          "netAnnualValueRs": 3375
+        }
+      ],
+      "feeRelaxedOnly": [
+        "orbit-dining-delight",
+        "zenith-travel-elite",
+        "lotus-premium-cashback"
+      ]
+    },
+    {
+      "persona": "foodie",
+      "answers": {
+        "income": "100k_200k",
+        "credit_score": "750_plus",
+        "monthly_spend": "50k_100k",
+        "online_shopper": "no",
+        "categories": [
+          "dining",
+          "entertainment"
+        ],
+        "fee_tolerance": "up_to_1500",
+        "upi_on_card": "no",
+        "emi": "never",
+        "reward_pref": "points"
+      },
+      "expectedTop3": [
+        {
+          "cardId": "orbit-dining-delight",
+          "score": 77.9,
+          "netAnnualValueRs": 17160
+        },
+        {
+          "cardId": "orbit-fashion-rewards",
+          "score": 68.5,
+          "netAnnualValueRs": 11400
+        },
+        {
+          "cardId": "lotus-premium-cashback",
+          "score": 65,
+          "netAnnualValueRs": 18000
+        }
+      ],
+      "feeRelaxedOnly": [
+        "zenith-travel-elite",
+        "zenith-super-premium"
+      ]
+    },
+    {
+      "persona": "frequent_flyer",
+      "answers": {
+        "income": "above_200k",
+        "credit_score": "750_plus",
+        "monthly_spend": "above_100k",
+        "online_shopper": "no",
+        "categories": [
+          "travel",
+          "dining"
+        ],
+        "fee_tolerance": "any",
+        "upi_on_card": "no",
+        "emi": "never",
+        "reward_pref": "travel"
+      },
+      "expectedTop3": [
+        {
+          "cardId": "zenith-super-premium",
+          "score": 71,
+          "netAnnualValueRs": 76500
+        },
+        {
+          "cardId": "zenith-travel-elite",
+          "score": 60.8,
+          "netAnnualValueRs": 39630
+        },
+        {
+          "cardId": "lotus-premium-cashback",
+          "score": 51.9,
+          "netAnnualValueRs": 31200
+        }
+      ],
+      "feeRelaxedOnly": []
+    },
+    {
+      "persona": "emi_heavy",
+      "answers": {
+        "income": "50k_100k",
+        "credit_score": "700_749",
+        "monthly_spend": "25k_50k",
+        "online_shopper": "yes",
+        "platforms": [
+          "amazon",
+          "flipkart"
+        ],
+        "categories": [
+          "groceries"
+        ],
+        "fee_tolerance": "up_to_500",
+        "upi_on_card": "no",
+        "emi": "often",
+        "reward_pref": "cashback"
+      },
+      "expectedTop3": [
+        {
+          "cardId": "nova-marketplace-plus",
+          "score": 71.0,
+          "netAnnualValueRs": 10800
+        },
+        {
+          "cardId": "lotus-grocery-bills",
+          "score": 68.8,
+          "netAnnualValueRs": 9300
+        },
+        {
+          "cardId": "lotus-rupay-upi",
+          "score": 65.4,
+          "netAnnualValueRs": 4894
+        }
+      ],
+      "feeRelaxedOnly": [
+        "orbit-dining-delight",
+        "lotus-premium-cashback"
+      ]
+    },
+    {
+      "persona": "simple_flat",
+      "answers": {
+        "income": "100k_200k",
+        "credit_score": "750_plus",
+        "monthly_spend": "50k_100k",
+        "online_shopper": "no",
+        "categories": [
+          "groceries",
+          "dining",
+          "fuel"
+        ],
+        "fee_tolerance": "up_to_1500",
+        "upi_on_card": "no",
+        "emi": "sometimes",
+        "reward_pref": "cashback"
+      },
+      "expectedTop3": [
+        {
+          "cardId": "lotus-grocery-bills",
+          "score": 76.5,
+          "netAnnualValueRs": 13800
+        },
+        {
+          "cardId": "lotus-premium-cashback",
+          "score": 76,
+          "netAnnualValueRs": 18000
+        },
+        {
+          "cardId": "zenith-fuel-saver",
+          "score": 70.5,
+          "netAnnualValueRs": 12600
+        }
+      ],
+      "feeRelaxedOnly": [
+        "zenith-travel-elite",
+        "zenith-super-premium"
+      ]
+    },
+    {
+      "persona": "low_income_high_fee_ok",
+      "answers": {
+        "income": "under_25k",
+        "credit_score": "below_650",
+        "monthly_spend": "under_10k",
+        "online_shopper": "no",
+        "categories": [
+          "bills_utilities"
+        ],
+        "fee_tolerance": "any",
+        "upi_on_card": "no",
+        "emi": "never",
+        "reward_pref": "no_pref"
+      },
+      "expectedTop3": [
+        {
+          "cardId": "orbit-first-credit",
+          "score": 81.0,
+          "netAnnualValueRs": 360
+        }
+      ],
+      "feeRelaxedOnly": []
+    }
+  ]
+}

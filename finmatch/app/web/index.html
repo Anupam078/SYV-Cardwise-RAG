@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FinMatch - find the right financial product</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💠</text></svg>" />
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="/" onclick="go('home');return false;"><span>Fin</span>Match</a>
+    <nav>
+      <button data-view="home" class="active" onclick="go('home')">Home</button>
+      <button data-view="chat" onclick="go('chat')">Advisor</button>
+      <button data-view="ask" onclick="go('ask')">Ask AI</button>
+      <button class="hide-sm" onclick="location.href='/admin'">Admin</button>
+      <button class="hide-sm" onclick="location.href='/docs'">API</button>
+    </nav>
+    <span class="badge" title="All products and numbers are fictional">Synthetic demo data</span>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="view-home" class="container">
+    <div class="hero">
+      <h1>Find the right financial product<br />in under 2 minutes</h1>
+      <p>Answer a few quick questions. Our engine compares every option on real rupee value, fees and eligibility &mdash; and our AI assistant answers your doubts along the way.</p>
+      <form class="smart" onsubmit="smartRoute(event)">
+        <input id="smart-input" placeholder="e.g. I need health cover for my parents, or a card for Amazon shopping" autocomplete="off" />
+        <button class="btn">Get started</button>
+      </form>
+      <div class="route-msg" id="route-msg"></div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="steps">
+      <div class="step"><b>1 &middot; Tell us about you</b><span>7-10 questions in plain language. Tap an option or type ("40k", "amazon and myntra").</span></div>
+      <div class="step"><b>2 &middot; Transparent ranking</b><span>Eligibility filters, rupee estimates and a 0-100 score you can see broken down.</span></div>
+      <div class="step"><b>3 &middot; Ask anything, then apply</b><span>Grounded answers with sources. Compare side by side and apply on the provider's site.</span></div>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section id="view-chat" class="container hidden">
+    <div class="chat-layout">
+      <div class="panel chat">
+        <div class="chat-head">
+          <h2 id="chat-title">Advisor</h2>
+          <div class="progress"><div id="progress-bar" style="width:0%"></div></div>
+          <div class="progress-label" id="progress-label"></div>
+        </div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="question" id="question"></div>
+        <div class="chat-tools">
+          <button class="btn ghost small" onclick="goBack()">&larr; Back</button>
+          <button class="btn ghost small" onclick="restart()">Start over</button>
+          <button class="btn ghost small" onclick="go('home')">Other products</button>
+        </div>
+        <form class="composer" onsubmit="sendText(event)">
+          <input id="composer" placeholder="Type an answer or ask a question..." autocomplete="off" maxlength="500" />
+          <button class="btn small">Send</button>
+        </form>
+      </div>
+      <div class="panel side" id="side">
+        <div class="empty"><div class="ic">📊</div><p>Pick a product to begin. Your personalised ranking will appear here.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASK -->
+  <section id="view-ask" class="container hidden">
+    <div class="ask-wrap">
+      <h1>Ask FinMatch AI</h1>
+      <p>Grounded answers from our product catalog and knowledge base, always with sources. Try a definition, a product fact, or a comparison.</p>
+      <form class="smart" style="margin:0;max-width:none" onsubmit="ask(event)">
+        <input id="ask-input" placeholder="e.g. What is a co-payment in health insurance?" autocomplete="off" maxlength="500" />
+        <button class="btn">Ask</button>
+      </form>
+      <div class="suggest" id="suggest"></div>
+      <div id="ask-out"></div>
+    </div>
+  </section>
+</main>
+
+<div class="compare-bar" id="compare-bar"><span id="compare-count"></span><button class="btn small" onclick="openCompare()">Compare</button></div>
+<div class="modal" id="modal" onclick="if(event.target.id==='modal')closeModal()">
+  <div class="panel"><div class="modal-head"><h3 id="modal-title">Compare</h3><button class="btn ghost small" onclick="closeModal()">Close</button></div><div id="modal-body"></div></div>
+</div>
+
+<footer class="container">
+  FinMatch demo &middot; All products, providers and numbers are synthetic and for demonstration only &middot; Recommendations are estimates, not financial advice. Approval and final terms are decided by the provider.
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

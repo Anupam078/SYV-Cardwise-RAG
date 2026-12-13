@@ -1,0 +1,222 @@
+[
+ {
+  "question": "What is the annual fee of Vertex Style Edit?",
+  "productType": "credit_card",
+  "expected": "vertex-style-edit:fees"
+ },
+ {
+  "question": "How much cashback or reward does Orbit First Credit give?",
+  "productType": "credit_card",
+  "expected": "orbit-first-credit:rewards"
+ },
+ {
+  "question": "What is the annual fee of Harbor Style Edit?",
+  "productType": "credit_card",
+  "expected": "harbor-style-edit:fees"
+ },
+ {
+  "question": "What is the annual fee of Lotus RuPay UPI Card?",
+  "productType": "credit_card",
+  "expected": "lotus-rupay-upi:fees"
+ },
+ {
+  "question": "What is the EMI interest rate on Zenith Fuel Saver?",
+  "productType": "credit_card",
+  "expected": "zenith-fuel-saver:emi"
+ },
+ {
+  "question": "What is the EMI interest rate on Harbor Fuel Max?",
+  "productType": "credit_card",
+  "expected": "harbor-fuel-max:emi"
+ },
+ {
+  "question": "What is the annual fee of Zenith Travel Elite?",
+  "productType": "credit_card",
+  "expected": "zenith-travel-elite:fees"
+ },
+ {
+  "question": "How much cashback or reward does Indus Shopper Plus give?",
+  "productType": "credit_card",
+  "expected": "indus-shopper-plus:rewards"
+ },
+ {
+  "question": "Does CareNest Essential have a co-payment or room rent limit?",
+  "productType": "health_insurance",
+  "expected": "carenest-essential:cost_sharing"
+ },
+ {
+  "question": "Does Northwind Comprehensive cover maternity?",
+  "productType": "health_insurance",
+  "expected": "northwind-comprehensive:benefits"
+ },
+ {
+  "question": "Does Northwind Senior Care have a co-payment or room rent limit?",
+  "productType": "health_insurance",
+  "expected": "northwind-senior-care:cost_sharing"
+ },
+ {
+  "question": "What is the waiting period for pre-existing diseases in Banyan Essential?",
+  "productType": "health_insurance",
+  "expected": "banyan-essential:waiting"
+ },
+ {
+  "question": "Does Vitality Essential have a co-payment or room rent limit?",
+  "productType": "health_insurance",
+  "expected": "vitality-essential:cost_sharing"
+ },
+ {
+  "question": "What is the waiting period for pre-existing diseases in Shield Comprehensive?",
+  "productType": "health_insurance",
+  "expected": "shield-comprehensive:waiting"
+ },
+ {
+  "question": "What is the claim settlement ratio for Shield Essential?",
+  "productType": "health_insurance",
+  "expected": "shield-essential:claims"
+ },
+ {
+  "question": "Does Shield Young Star cover maternity?",
+  "productType": "health_insurance",
+  "expected": "shield-young-star:benefits"
+ },
+ {
+  "question": "What is the maximum entry age for Northstar Term Protect?",
+  "productType": "term_life",
+  "expected": "northstar-term-protect:eligibility"
+ },
+ {
+  "question": "What payout options does Lumen iSecure Online have?",
+  "productType": "term_life",
+  "expected": "lumen-isecure-online:payout"
+ },
+ {
+  "question": "Which riders are available with Evergreen Life Plus 99?",
+  "productType": "term_life",
+  "expected": "evergreen-life-plus-99:riders"
+ },
+ {
+  "question": "Which riders are available with Lumen Smart Shield?",
+  "productType": "term_life",
+  "expected": "lumen-smart-shield:riders"
+ },
+ {
+  "question": "Which riders are available with Pinnacle iSecure Online?",
+  "productType": "term_life",
+  "expected": "pinnacle-isecure-online:riders"
+ },
+ {
+  "question": "What is the maximum entry age for Banyan Smart Shield?",
+  "productType": "term_life",
+  "expected": "banyan-smart-shield:eligibility"
+ },
+ {
+  "question": "What is the solvency ratio for Northstar iSecure Online?",
+  "productType": "term_life",
+  "expected": "northstar-isecure-online:claims"
+ },
+ {
+  "question": "What is the solvency ratio for Banyan iSecure Online?",
+  "productType": "term_life",
+  "expected": "banyan-isecure-online:claims"
+ },
+ {
+  "question": "Can I foreclose Rupeeline Instant Loan early, and what are the charges?",
+  "productType": "personal_loan",
+  "expected": "rupeeline-instant-loan:prepayment"
+ },
+ {
+  "question": "What is the interest rate on Ascent Personal Loan?",
+  "productType": "personal_loan",
+  "expected": "ascent-personal-loan:rates"
+ },
+ {
+  "question": "What is the minimum income needed for Vertex Personal Loan?",
+  "productType": "personal_loan",
+  "expected": "vertex-personal-loan:eligibility"
+ },
+ {
+  "question": "How fast is the disbursal for Quickfund Personal Loan?",
+  "productType": "personal_loan",
+  "expected": "quickfund-personal-loan:process"
+ },
+ {
+  "question": "What is the minimum income needed for Rupeeline Personal Loan?",
+  "productType": "personal_loan",
+  "expected": "rupeeline-personal-loan:eligibility"
+ },
+ {
+  "question": "How fast is the disbursal for Kestrel Instant Loan?",
+  "productType": "personal_loan",
+  "expected": "kestrel-instant-loan:process"
+ },
+ {
+  "question": "What is the minimum income needed for Harbor Personal Loan?",
+  "productType": "personal_loan",
+  "expected": "harbor-personal-loan:eligibility"
+ },
+ {
+  "question": "What is the interest rate on Kestrel Personal Loan?",
+  "productType": "personal_loan",
+  "expected": "kestrel-personal-loan:rates"
+ },
+ {
+  "question": "What is a joining fee?",
+  "productType": null,
+  "expected": "kb:credit_card:joining-fee"
+ },
+ {
+  "question": "How does a fee waiver work?",
+  "productType": null,
+  "expected": "kb:credit_card:fee-waiver"
+ },
+ {
+  "question": "Can I use a credit card on UPI?",
+  "productType": null,
+  "expected": "kb:credit_card:rupay-credit-card-on-upi"
+ },
+ {
+  "question": "What is a co-payment in health insurance?",
+  "productType": null,
+  "expected": "kb:health_insurance:co-payment"
+ },
+ {
+  "question": "What does room rent limit mean?",
+  "productType": null,
+  "expected": "kb:health_insurance:room-rent-limit"
+ },
+ {
+  "question": "What is a pre-existing disease waiting period?",
+  "productType": null,
+  "expected": "kb:health_insurance:pre-existing-disease-ped-waiting-period"
+ },
+ {
+  "question": "What is claim settlement ratio?",
+  "productType": null,
+  "expected": "kb:term_life:claim-settlement-ratio-csr"
+ },
+ {
+  "question": "How much life cover do I need?",
+  "productType": null,
+  "expected": "kb:term_life:how-much-life-cover-do-i-need"
+ },
+ {
+  "question": "What is FOIR?",
+  "productType": null,
+  "expected": "kb:personal_loan:foir-fixed-obligation-to-income-ratio"
+ },
+ {
+  "question": "What is a foreclosure charge?",
+  "productType": null,
+  "expected": "kb:personal_loan:prepayment-and-foreclosure"
+ },
+ {
+  "question": "What is a restore benefit?",
+  "productType": null,
+  "expected": "kb:health_insurance:restore-benefit"
+ },
+ {
+  "question": "What is a solvency ratio?",
+  "productType": null,
+  "expected": "kb:term_life:solvency-ratio"
+ }
+]

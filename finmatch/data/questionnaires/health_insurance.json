@@ -1,0 +1,70 @@
+{
+ "productType": "health_insurance",
+ "title": "Health insurance finder",
+ "intro": "I'll ask 8 quick questions about who you want to cover, your budget and what matters to you, then rank the plans that fit best.",
+ "version": 1,
+ "questions": [
+  {"id": "coverage_for", "text": "Who do you want to cover?", "type": "single",
+   "help": "Family floater plans share one sum insured across members.",
+   "options": [
+    {"value": "self", "label": "Just me", "adults": 1, "children": 0, "aliases": ["myself", "only me", "me"]},
+    {"value": "self_spouse", "label": "Me and my spouse", "adults": 2, "children": 0, "aliases": ["couple", "wife", "husband", "spouse"]},
+    {"value": "family", "label": "Spouse and kids", "adults": 2, "children": 2, "aliases": ["family", "kids", "children"]},
+    {"value": "parents", "label": "My parents", "adults": 2, "children": 0, "aliases": ["parents", "mom and dad", "senior parents"]},
+    {"value": "family_parents", "label": "Family + parents", "adults": 4, "children": 2, "aliases": ["everyone", "whole family"]}
+   ]},
+  {"id": "eldest_age", "text": "How old is the eldest person to be covered?", "type": "single",
+   "help": "Premiums are driven mostly by the eldest member's age.",
+   "options": [
+    {"value": "18_35", "label": "18 - 35", "min": 18, "max": 35, "age": 30},
+    {"value": "36_45", "label": "36 - 45", "min": 36, "max": 45, "age": 41},
+    {"value": "46_55", "label": "46 - 55", "min": 46, "max": 55, "age": 51},
+    {"value": "56_65", "label": "56 - 65", "min": 56, "max": 65, "age": 61},
+    {"value": "66_plus", "label": "66 or older", "min": 66, "max": 99, "age": 70}
+   ]},
+  {"id": "city_tier", "text": "Where do you live?", "type": "single",
+   "help": "Hospital costs (and premiums) are higher in metros.",
+   "options": [
+    {"value": "metro", "label": "Metro city", "factor": 1.0, "aliases": ["mumbai", "delhi", "bangalore", "bengaluru", "chennai", "kolkata", "hyderabad", "pune", "metro"]},
+    {"value": "tier2", "label": "Tier-2 city", "factor": 0.9, "aliases": ["jaipur", "lucknow", "indore", "nagpur", "surat", "tier 2"]},
+    {"value": "tier3", "label": "Smaller town", "factor": 0.8, "aliases": ["town", "village", "tier 3", "small city"]}
+   ]},
+  {"id": "pre_existing", "text": "Does anyone have a pre-existing condition?", "type": "single",
+   "help": "Pre-existing diseases are covered only after a waiting period.",
+   "options": [
+    {"value": "none", "label": "No, all healthy", "aliases": ["no", "healthy", "none", "nothing"]},
+    {"value": "lifestyle", "label": "Diabetes / BP / thyroid", "aliases": ["diabetes", "bp", "blood pressure", "thyroid", "sugar"]},
+    {"value": "serious", "label": "Heart, cancer or other major illness history", "aliases": ["heart", "cancer", "kidney", "stroke", "major"]}
+   ]},
+  {"id": "sum_insured", "text": "How much cover do you want?", "type": "single",
+   "help": "A common rule of thumb is at least Rs 10 lakh for a family in a metro.",
+   "options": [
+    {"value": "3_5l", "label": "Rs 3 - 5 lakh", "min": 300000, "max": 500000, "target": 500000},
+    {"value": "5_10l", "label": "Rs 5 - 10 lakh", "min": 500001, "max": 1000000, "target": 1000000},
+    {"value": "10_25l", "label": "Rs 10 - 25 lakh", "min": 1000001, "max": 2500000, "target": 2500000},
+    {"value": "25l_plus", "label": "Rs 25 lakh or more", "min": 2500001, "max": null, "target": 5000000}
+   ]},
+  {"id": "budget", "text": "What yearly premium can you comfortably pay?", "type": "single",
+   "options": [
+    {"value": "under_10k", "label": "Under Rs 10,000", "min": 0, "max": 9999, "maxPremium": 10000},
+    {"value": "10k_20k", "label": "Rs 10,000 - 20,000", "min": 10000, "max": 20000, "maxPremium": 20000},
+    {"value": "20k_35k", "label": "Rs 20,000 - 35,000", "min": 20001, "max": 35000, "maxPremium": 35000},
+    {"value": "35k_60k", "label": "Rs 35,000 - 60,000", "min": 35001, "max": 60000, "maxPremium": 60000},
+    {"value": "above_60k", "label": "Above Rs 60,000", "min": 60001, "max": null, "maxPremium": null}
+   ]},
+  {"id": "planning_family", "text": "Are you planning a baby in the next 2-4 years?", "type": "boolean",
+   "askIf": {"questionId": "coverage_for", "in": ["self_spouse", "family"]},
+   "help": "Maternity cover usually has a 2-4 year waiting period, so it must be bought early.",
+   "options": [{"value": "yes", "label": "Yes"}, {"value": "no", "label": "No"}]},
+  {"id": "priorities", "text": "What matters most to you? Pick up to 3.", "type": "multi", "maxSelect": 3,
+   "options": [
+    {"value": "no_copay", "label": "No co-payment", "aliases": ["copay", "co-pay", "co payment"]},
+    {"value": "no_room_limit", "label": "No room-rent limit", "aliases": ["room rent", "private room"]},
+    {"value": "large_network", "label": "Large cashless hospital network", "aliases": ["network", "cashless", "hospitals"]},
+    {"value": "short_ped_wait", "label": "Short waiting period", "aliases": ["waiting period", "waiting"]},
+    {"value": "restore", "label": "Sum insured restore", "aliases": ["restore", "restoration", "refill"]},
+    {"value": "opd", "label": "OPD / doctor visits covered", "aliases": ["opd", "outpatient", "consultation"]},
+    {"value": "high_claim_ratio", "label": "Insurer with high claim settlement", "aliases": ["claim settlement", "claims", "csr"]}
+   ]}
+ ]
+}

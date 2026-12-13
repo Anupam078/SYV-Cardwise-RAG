@@ -1,0 +1,39 @@
+{
+ "seed": 42,
+ "generatedOn": "2026-12-13",
+ "catalogs": {
+  "credit_card": 40,
+  "health_insurance": 30,
+  "term_life": 24,
+  "personal_loan": 20
+ },
+ "users": {
+  "credit_card": 1500,
+  "health_insurance": 1500,
+  "term_life": 1500,
+  "personal_loan": 1500
+ },
+ "interactions": {
+  "credit_card": {
+   "impressions": 6486,
+   "clicks": 1910,
+   "applications": 385
+  },
+  "health_insurance": {
+   "impressions": 5665,
+   "clicks": 1505,
+   "applications": 289
+  },
+  "term_life": {
+   "impressions": 7500,
+   "clicks": 2272,
+   "applications": 384
+  },
+  "personal_loan": {
+   "impressions": 2905,
+   "clicks": 834,
+   "applications": 197
+  }
+ },
+ "ragEvalQuestions": 44
+}

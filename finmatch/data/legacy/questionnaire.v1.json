@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "questions": [
+    {"id":"income","text":"What is your approximate monthly income?","type":"single","required":true,
+     "options":[
+      {"value":"under_25k","label":"Under ₹25,000","min":0,"max":24999},
+      {"value":"25k_50k","label":"₹25,000 – ₹50,000","min":25000,"max":50000},
+      {"value":"50k_100k","label":"₹50,000 – ₹1,00,000","min":50000,"max":100000},
+      {"value":"100k_200k","label":"₹1,00,000 – ₹2,00,000","min":100000,"max":200000},
+      {"value":"above_200k","label":"Above ₹2,00,000","min":200000,"max":null}]},
+    {"id":"credit_score","text":"Do you know your credit (CIBIL) score range?","type":"single","required":true,
+     "options":[
+      {"value":"new_to_credit","label":"I'm new to credit","min":0,"max":0},
+      {"value":"below_650","label":"Below 650","min":300,"max":649},
+      {"value":"650_699","label":"650 – 699","min":650,"max":699},
+      {"value":"700_749","label":"700 – 749","min":700,"max":749},
+      {"value":"750_plus","label":"750 or above","min":750,"max":900},
+      {"value":"dont_know","label":"I don't know","min":null,"max":null}]},
+    {"id":"monthly_spend","text":"About how much would you spend on a credit card each month?","type":"single","required":true,
+     "options":[
+      {"value":"under_10k","label":"Under ₹10,000","midpoint":6000},
+      {"value":"10k_25k","label":"₹10,000 – ₹25,000","midpoint":17500},
+      {"value":"25k_50k","label":"₹25,000 – ₹50,000","midpoint":37500},
+      {"value":"50k_100k","label":"₹50,000 – ₹1,00,000","midpoint":75000},
+      {"value":"above_100k","label":"Above ₹1,00,000","midpoint":130000}]},
+    {"id":"online_shopper","text":"Do you shop online regularly?","type":"boolean","required":true,
+     "options":[{"value":"yes","label":"Yes"},{"value":"no","label":"Not really"}]},
+    {"id":"platforms","text":"Which platforms do you shop on most?","type":"multi","required":true,
+     "askIf":{"questionId":"online_shopper","equals":"yes"},
+     "options":[{"value":"amazon","label":"Amazon"},{"value":"flipkart","label":"Flipkart"},{"value":"myntra","label":"Myntra"},{"value":"other","label":"Other sites"}]},
+    {"id":"categories","text":"Where does most of your regular spending go? Pick up to 3.","type":"multi","required":true,"maxSelect":3,
+     "options":[{"value":"dining","label":"Dining & food delivery"},{"value":"fuel","label":"Fuel"},{"value":"travel","label":"Travel"},{"value":"groceries","label":"Groceries"},{"value":"bills_utilities","label":"Bills & utilities"},{"value":"entertainment","label":"Movies & entertainment"}]},
+    {"id":"fee_tolerance","text":"How do you feel about a joining/annual fee?","type":"single","required":true,
+     "options":[
+      {"value":"free_only","label":"Free cards only","maxFee":0},
+      {"value":"up_to_500","label":"Up to ₹500 is fine","maxFee":500},
+      {"value":"up_to_1500","label":"Up to ₹1,500 if the benefits justify it","maxFee":1500},
+      {"value":"any","label":"Fee doesn't matter if the value is high","maxFee":null}]},
+    {"id":"upi_on_card","text":"Would you like to pay through UPI using your credit card (RuPay cards)?","type":"single","required":true,
+     "options":[{"value":"yes","label":"Yes, important"},{"value":"maybe","label":"Nice to have"},{"value":"no","label":"No"}]},
+    {"id":"emi","text":"Do you convert big purchases into EMIs?","type":"single","required":true,
+     "options":[{"value":"often","label":"Often"},{"value":"sometimes","label":"Sometimes"},{"value":"never","label":"Never"}]},
+    {"id":"reward_pref","text":"What kind of reward do you prefer?","type":"single","required":true,
+     "options":[{"value":"cashback","label":"Simple cashback"},{"value":"points","label":"Reward points"},{"value":"travel","label":"Travel benefits & lounge access"},{"value":"no_pref","label":"No preference"}]}
+  ]
+}

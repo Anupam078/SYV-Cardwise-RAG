@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FinMatch Admin</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<header><div class="container">
+  <a class="logo" href="/"><span>Fin</span>Match</a>
+  <nav><button onclick="location.href='/'">Home</button><button class="active">Admin</button><button onclick="location.href='/docs'">API docs</button></nav>
+  <span class="badge" id="llm-badge">...</span>
+</div></header>
+<main class="container" style="padding-bottom:40px">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="panel card-pad"><h3>System</h3><div id="system"></div></div>
+    <div class="panel card-pad"><h3>Synthetic data</h3><div id="synthetic"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel card-pad"><h3>Live events</h3><div id="events" class="scroll-x"></div></div>
+    <div class="panel card-pad"><h3>Collaborative signal: highest engagement lift</h3><div id="community" class="scroll-x"></div></div>
+  </div>
+  <div class="panel card-pad" style="margin-bottom:16px">
+    <h3>RAG inspector</h3>
+    <form onsubmit="inspect(event)" style="display:flex;gap:8px;flex-wrap:wrap">
+      <input class="input" id="rq" style="flex:1;min-width:240px" placeholder="Search query, e.g. maternity waiting period" />
+      <select id="rpt"><option value="">all products</option></select>
+      <button class="btn small">Search</button>
+    </form>
+    <div id="rout" class="scroll-x"></div>
+  </div>
+  <div class="panel card-pad">
+    <h3>Catalog browser</h3>
+    <select id="cpt" onchange="loadCatalog()"></select>
+    <div id="cout" class="scroll-x"></div>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const token = new URLSearchParams(location.search).get("token") || "";
+async function api(p) { const r = await fetch(p, { headers: token ? { "X-Admin-Token": token } : {} }); if (!r.ok) throw new Error(r.status); return r.json(); }
+const table = (rows, cols) => rows.length ? `<table class="cmp"><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => `<td>${esc(typeof r[c] === "object" ? JSON.stringify(r[c]) : r[c])}</td>`).join("")}</tr>`).join("")}</tbody></table>` : '<p style="color:var(--muted)">No data yet.</p>';
+
+async function load() {
+  const [s, ready] = await Promise.all([api("/api/admin/stats"), api("/api/ready")]);
+  const sum = (arr, f) => arr.filter(f).reduce((a, b) => a + b.n, 0);
+  const ev = s.live.events;
+  $("kpis").innerHTML = [
+    ["Sessions started", s.live.sessions.reduce((a, b) => a + b.n, 0)],
+    ["Sessions completed", sum(s.live.sessions, x => x.status === "complete")],
+    ["Apply clicks", sum(ev, x => x.type === "apply_click")],
+    ["AI questions", sum(ev, x => x.type === "ask")],
+  ].map(([k, v]) => `<div class="panel kpi"><small>${k}</small><b>${v}</b></div>`).join("");
+  $("llm-badge").textContent = `LLM: ${s.llm.provider}${s.llm.model !== "-" ? " / " + s.llm.model : ""}`;
+  $("llm-badge").className = "badge " + (s.llm.available ? "ok" : "");
+  $("system").innerHTML = table([
+    { key: "Retrieval mode", value: s.index.mode }, { key: "Indexed chunks", value: s.index.chunks },
+    { key: "Vocabulary", value: s.index.vocabulary }, { key: "Startup (ms)", value: ready.startupMs },
+    { key: "Collaborative weight (max pts)", value: ready.collabWeight }, { key: "LLM detail", value: s.llm.detail || (s.llm.available ? "available" : "unavailable") },
+  ], ["key", "value"]) + table(Object.entries(s.index.byType).map(([k, v]) => ({ chunks: k, count: v })), ["chunks", "count"]);
+  const m = s.synthetic;
+  $("synthetic").innerHTML = `<p style="margin-top:0;color:var(--muted)">seed ${m.seed} &middot; generated ${m.generatedOn} &middot; ${m.ragEvalQuestions} RAG eval questions</p>` +
+    table(Object.keys(m.catalogs).map(k => ({ product: k, catalog: m.catalogs[k], users: m.users[k], impressions: m.interactions[k].impressions, clicks: m.interactions[k].clicks, applications: m.interactions[k].applications })),
+      ["product", "catalog", "users", "impressions", "clicks", "applications"]);
+  $("events").innerHTML = table(ev, ["type", "product_type", "n"]) + "<h3 style='margin-top:16px'>Most clicked</h3>" + table(s.live.topClicked, ["product_type", "product_id", "n"]) +
+    "<h3 style='margin-top:16px'>Recent AI questions</h3>" + table(s.live.recentQuestions.map(x => ({ ...x, ts: new Date(x.ts * 1000).toLocaleTimeString() })), ["ts", "q", "route", "mode"]);
+  $("community").innerHTML = Object.entries(s.communityTop).map(([pt, rows]) => `<b style="font-size:13px">${esc(pt)}</b>` + table(rows, ["productId", "lift"])).join("");
+  const products = await api("/api/products");
+  $("cpt").innerHTML = products.map(p => `<option value="${p.productType}">${p.icon} ${esc(p.name)} (${p.catalogSize})</option>`).join("");
+  $("rpt").innerHTML += products.map(p => `<option value="${p.productType}">${esc(p.name)}</option>`).join("");
+  loadCatalog();
+}
+async function loadCatalog() {
+  const c = await api(`/api/products/${$("cpt").value}/catalog`);
+  const cols = ["name", ...c.fields.map(f => f.key)];
+  $("cout").innerHTML = table(c.items, cols);
+}
+async function inspect(e) {
+  e.preventDefault();
+  const q = $("rq").value.trim(); if (!q) return;
+  const r = await api(`/api/search?q=${encodeURIComponent(q)}&k=8${$("rpt").value ? "&productType=" + $("rpt").value : ""}`);
+  $("rout").innerHTML = `<p style="color:var(--muted)">mode: ${esc(r.mode)} &middot; relevance gate: ${r.minRelevance} (hits below it are dropped in /api/ask)</p>` +
+    table(r.hits.map(h => ({ id: h.id, rrf: h.score, relevance: h.relevance, signals: Object.entries(h.signals).map(([k, v]) => `${k}=${v}`).join(" "), text: h.text.slice(0, 140) })), ["id", "rrf", "relevance", "signals", "text"]);
+}
+load().catch(e => { document.querySelector("main").innerHTML = `<div class="notice">Admin API error ${esc(e.message)} - if ADMIN_TOKEN is set, open /admin?token=YOUR_TOKEN</div>`; });
+</script>
+</body>
+</html>

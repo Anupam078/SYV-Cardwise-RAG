@@ -1,0 +1,29 @@
+# Render Blueprint (Infrastructure as Code). Render dashboard -> New -> Blueprint -> pick this repo.
+# If FinMatch lives in a subfolder of the repo, keep rootDir; if it is the repo root, delete rootDir.
+services:
+  - type: web
+    name: finmatch
+    runtime: docker
+    rootDir: finmatch
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LLM_PROVIDER          # none | ollama | openai | anthropic
+        value: none
+      - key: COLLAB_WEIGHT
+        value: "5"
+      # Optional - fluent AI answers via any OpenAI-compatible API (e.g. Groq free tier):
+      # - key: OPENAI_BASE_URL
+      #   value: https://api.groq.com/openai/v1
+      # - key: OPENAI_API_KEY
+      #   sync: false
+      # - key: LLM_MODEL
+      #   value: llama-3.1-8b-instant
+      # - key: ADMIN_TOKEN
+      #   sync: false
